@@ -7,12 +7,12 @@
 <title>Manoj — Web Design Portfolio</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,500;1,600&display=swap" rel="stylesheet">
 <style>
 :root{
   --paper:#f7f3ec; --paper-2:#efe8dc; --ink:#17140f; --muted:#6f685d; --line:#e0d7c8;
   --tang:#ff5a2e; --cobalt:#2f4bff; --mint:#3ccf91; --butter:#ffd54a;
-  --serif:"Instrument Serif",Georgia,serif; --sans:"Manrope",system-ui,sans-serif; --mono:"JetBrains Mono",monospace;
+  --serif:"Poppins",system-ui,sans-serif; --sans:"Poppins",system-ui,sans-serif; --mono:"Poppins",system-ui,sans-serif;
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
@@ -53,13 +53,13 @@ header.scrolled{border-color:var(--line)}
 @keyframes float{0%,100%{transform:translate(0,0) scale(1)}33%{transform:translate(40px,-30px) scale(1.08)}66%{transform:translate(-30px,25px) scale(.95)}}
 .eyebrow{font-family:var(--mono);font-size:13px;color:var(--muted);display:flex;gap:14px;align-items:center;margin-bottom:28px}
 .eyebrow::before{content:"";width:42px;height:1px;background:var(--ink)}
-h1{font-family:var(--serif);font-weight:400;font-size:clamp(56px,10.5vw,152px);line-height:.92;letter-spacing:-.035em;margin:0}
+h1{font-family:var(--serif);font-weight:700;font-size:clamp(46px,8.2vw,118px);line-height:1;letter-spacing:-.055em;margin:0}
 h1 .line{display:block;overflow:hidden;padding-bottom:.06em}
 h1 .line span{display:inline-block;transform:translateY(110%);animation:rise 1.1s cubic-bezier(.2,.8,.2,1) forwards}
 h1 .line:nth-child(2) span{animation-delay:.12s}
 h1 .line:nth-child(3) span{animation-delay:.24s}
 @keyframes rise{to{transform:none}}
-h1 em{color:var(--tang)}
+h1 em{color:var(--tang);font-weight:600}
 .swap{display:inline-block;position:relative;color:var(--cobalt);font-style:italic}
 .swap::after{content:"";position:absolute;left:0;right:0;bottom:.08em;height:.09em;background:var(--butter);z-index:-1;border-radius:4px}
 .chip{display:inline-flex;vertical-align:middle;width:.9em;height:.62em;border-radius:99px;background:var(--ink);margin:0 .1em;position:relative;overflow:hidden}
@@ -83,14 +83,14 @@ h1 em{color:var(--tang)}
 /* marquee */
 .marquee{border-block:1.5px solid var(--ink);background:var(--ink);color:var(--paper);overflow:hidden;transform:rotate(-1.5deg);margin:20px -20px;position:relative;z-index:2}
 .track{display:flex;width:max-content;animation:scroll 28s linear infinite;padding:18px 0}
-.track span{font-family:var(--serif);font-size:38px;padding:0 26px;white-space:nowrap;display:flex;align-items:center;gap:52px}
+.track span{font-family:var(--serif);font-weight:600;font-size:32px;letter-spacing:-.02em;padding:0 26px;white-space:nowrap;display:flex;align-items:center;gap:52px}
 .track span::after{content:"✦";color:var(--tang);font-size:24px}
 @keyframes scroll{to{transform:translateX(-50%)}}
 
 /* sections */
 section{padding:120px 0}
 .sec-head{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:56px;flex-wrap:wrap}
-.sec-head h2{font-family:var(--serif);font-weight:400;font-size:clamp(44px,6vw,84px);line-height:1;letter-spacing:-.03em;margin:0}
+.sec-head h2{font-family:var(--serif);font-weight:700;font-size:clamp(40px,5.4vw,76px);line-height:1;letter-spacing:-.05em;margin:0}
 .sec-head h2 em{color:var(--tang)}
 .num{font-family:var(--mono);font-size:13px;color:var(--muted)}
 
@@ -105,7 +105,9 @@ section{padding:120px 0}
 .bar i{width:10px;height:10px;border-radius:50%;border:1.5px solid var(--ink)}
 .bar i:nth-child(1){background:var(--tang)}.bar i:nth-child(2){background:var(--butter)}.bar i:nth-child(3){background:var(--mint)}
 .screen{padding:26px;background:linear-gradient(135deg,#ff8a3d,#ff5a2e 55%,#c8401c);color:#fff;min-height:220px;position:relative}
-.screen .t{font-family:var(--serif);font-size:44px;line-height:1;margin:18px 0 12px}
+.screen .t{height:22px;width:58%;border-radius:8px;background:#fff;margin:16px 0 14px}
+.screen .t2{height:22px;width:40%;border-radius:8px;background:rgba(255,255,255,.8);margin:-6px 0 14px}
+.screen .cards{display:flex;gap:8px;margin-top:16px}.screen .cards i{flex:1;height:38px;border-radius:8px;background:rgba(255,255,255,.28)}
 .screen .s{height:8px;border-radius:9px;background:rgba(255,255,255,.55);width:70%;margin-bottom:8px}
 .screen .s.w2{width:48%}
 .screen .k{display:inline-block;margin-top:14px;padding:8px 14px;border-radius:99px;background:#fff;color:var(--ink);font-size:12px;font-weight:800}
@@ -114,7 +116,7 @@ section{padding:120px 0}
 .sticker{position:absolute;bottom:26px;left:26px;font-family:var(--mono);font-size:12px;background:var(--butter);border:1.5px solid var(--ink);padding:6px 12px;border-radius:99px;transform:rotate(-6deg)}
 .info{padding:44px;display:flex;flex-direction:column;justify-content:space-between;gap:30px}
 .info .tag{font-family:var(--mono);font-size:12px;color:var(--muted)}
-.info h3{font-family:var(--serif);font-weight:400;font-size:58px;line-height:1;margin:14px 0;letter-spacing:-.02em}
+.info h3{font-family:var(--serif);font-weight:600;font-size:58px;line-height:1;margin:14px 0;letter-spacing:-.02em}
 .info p{color:var(--muted);margin:0}
 .stack{display:flex;gap:8px;flex-wrap:wrap}
 .stack span{border:1.5px solid var(--ink);border-radius:99px;padding:6px 14px;font-size:13px;font-weight:600}
@@ -122,10 +124,72 @@ section{padding:120px 0}
 .arrow{width:54px;height:54px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;transition:transform .4s,background .4s}
 .project:hover .arrow{transform:rotate(-45deg);background:var(--tang)}
 .soon{margin-top:28px;border:1.5px dashed #c9bda9;border-radius:28px;padding:34px;display:flex;justify-content:space-between;align-items:center;gap:20px;color:var(--muted);flex-wrap:wrap}
-.soon b{font-family:var(--serif);font-weight:400;font-size:30px;color:var(--ink)}
+.soon b{font-family:var(--serif);font-weight:600;font-size:24px;letter-spacing:-.02em;color:var(--ink)}
 .dots span{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--muted);margin-left:5px;animation:dot 1.2s infinite}
 .dots span:nth-child(2){animation-delay:.15s}.dots span:nth-child(3){animation-delay:.3s}
 @keyframes dot{50%{transform:translateY(-6px);background:var(--tang)}}
+
+/* filter toolbar */
+.toolbar{display:flex;justify-content:space-between;align-items:center;gap:18px;flex-wrap:wrap;margin-bottom:36px}
+.tabs{position:relative;display:flex;gap:4px;padding:5px;border:1.5px solid var(--ink);border-radius:99px;background:#fff;overflow-x:auto;scrollbar-width:none;max-width:100%}
+.tabs::-webkit-scrollbar{display:none}
+.tab{position:relative;z-index:1;border:0;background:none;font:600 14px var(--sans);color:var(--ink);padding:10px 18px;border-radius:99px;cursor:pointer;white-space:nowrap;display:flex;align-items:center;gap:8px;transition:color .35s}
+.tab sup{font:500 10px var(--mono);opacity:.6;top:0}
+.tab.on{color:var(--paper)}
+.tab-ind{position:absolute;z-index:0;top:5px;bottom:5px;left:0;width:0;border-radius:99px;background:var(--ink);transition:left .5s cubic-bezier(.6,0,.2,1),width .5s cubic-bezier(.6,0,.2,1)}
+.tools{display:flex;gap:10px;align-items:center}
+.search{display:flex;align-items:center;gap:8px;border:1.5px solid var(--ink);border-radius:99px;padding:0 16px;background:#fff;height:48px;transition:box-shadow .3s}
+.search:focus-within{box-shadow:4px 4px 0 var(--tang)}
+.search input{border:0;outline:0;background:none;font:500 14px var(--sans);width:170px;color:var(--ink)}
+.views{display:flex;border:1.5px solid var(--ink);border-radius:99px;overflow:hidden;background:#fff}
+.views button{border:0;background:none;width:46px;height:45px;display:grid;place-items:center;cursor:pointer;fill:var(--ink)}
+.views button.on{background:var(--ink);fill:var(--paper)}
+
+/* project grid */
+.pgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.pcard{display:flex;flex-direction:column;border:1.5px solid var(--ink);border-radius:26px;overflow:hidden;background:#fff;text-decoration:none;box-shadow:6px 6px 0 var(--ink);transition:box-shadow .4s,transform .4s,opacity .45s,translate .45s;animation:cardIn .7s cubic-bezier(.2,.8,.2,1) both}
+@keyframes cardIn{from{opacity:0;transform:translateY(40px) scale(.96)}}
+.pcard:hover{box-shadow:12px 12px 0 var(--accent,var(--tang));transform:translate(-4px,-4px)}
+.pcard.out{opacity:0;translate:0 20px}
+.pcard .stage{min-height:230px;border-right:0;border-bottom:1.5px solid var(--ink)}
+.pcard .browser{width:80%}
+.pcard:hover .browser{transform:rotateX(0) rotateY(0) scale(1.03)}
+.pcard .screen{background:var(--grad)}
+.pcard .shot{width:100%;height:auto;display:block;aspect-ratio:16/10;object-fit:cover;object-position:top}
+.pcard .info{padding:24px;gap:18px;flex:1}
+.pcard .info h3{font-family:var(--sans);font-weight:600;font-size:24px;letter-spacing:-.03em;margin:10px 0 8px}
+.pcard .info p{font-size:14px}
+.pcard .stack span{font-size:12px;padding:5px 12px}
+.pcard .arrow{width:44px;height:44px}
+.pcard .meta{display:flex;justify-content:space-between;font-family:var(--mono);font-size:12px;color:var(--muted)}
+.pcard:hover .arrow{transform:rotate(-45deg);background:var(--accent,var(--tang))}
+.pcard.featured{grid-column:1/-1;display:grid;grid-template-columns:1.35fr 1fr}
+.pcard.featured .stage{min-height:440px;border-bottom:0;border-right:1.5px solid var(--ink)}
+.pcard.featured .info{padding:44px}.pcard.featured .info h3{font-size:58px}
+/* list view */
+.pgrid.list{grid-template-columns:1fr;gap:16px}
+.pgrid.list .pcard,.pgrid.list .pcard.featured{display:grid;grid-template-columns:260px 1fr;box-shadow:4px 4px 0 var(--ink)}
+.pgrid.list .stage{min-height:170px!important;border-bottom:0;border-right:1.5px solid var(--ink)}
+.pgrid.list .browser{width:84%}
+.pgrid.list .screen{min-height:110px;padding:16px}.pgrid.list .screen .t,.pgrid.list .screen .t2{height:12px;margin:8px 0}.pgrid.list .cards{display:none!important}.pgrid.list .screen .orb{width:40px;height:40px}
+.pgrid.list .sticker,.pgrid.list .screen .k{display:none}
+.pgrid.list .info{padding:22px 28px;display:grid;grid-template-columns:1fr auto;gap:10px 28px;align-items:center}
+.pgrid.list .info h3{font-size:26px!important;margin:6px 0}
+.pgrid.list .open{border:0;padding:0;grid-row:1/3;grid-column:2}.pgrid.list .open b{display:none}
+.empty{grid-column:1/-1;text-align:center;padding:70px 20px;border:1.5px dashed #c9bda9;border-radius:26px;color:var(--muted)}
+.empty b{display:block;font-family:var(--serif);font-weight:600;font-size:30px;letter-spacing:-.03em;color:var(--ink);margin-bottom:6px}
+.empty .ghost-icon{font-size:38px;color:var(--tang);display:inline-block;animation:bob 3s ease-in-out infinite}
+@media (max-width:1100px){.pgrid{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:900px){
+  .pgrid{grid-template-columns:1fr}
+  .pcard.featured{grid-template-columns:1fr}
+  .pcard.featured .stage{border-right:0;border-bottom:1.5px solid var(--ink);min-height:320px}
+  .pcard.featured .info{padding:30px}
+  .pgrid.list .pcard,.pgrid.list .pcard.featured{grid-template-columns:1fr}
+  .pgrid.list .stage{border-right:0;border-bottom:1.5px solid var(--ink)}
+  .pgrid.list .info{grid-template-columns:1fr}.pgrid.list .open{grid-row:auto;grid-column:auto}
+  .tools{width:100%}.search{flex:1}.search input{width:100%}
+}
 
 /* services */
 .services{background:var(--ink);color:var(--paper);border-radius:40px;margin:0 16px}
@@ -138,7 +202,7 @@ section{padding:120px 0}
 .svc article:nth-child(1)::before{background:var(--tang)}.svc article:nth-child(2)::before{background:var(--cobalt)}.svc article:nth-child(3)::before{background:var(--mint)}
 .svc article:hover::before{transform:scale(1.6)}
 .svc .ic{font-family:var(--mono);font-size:13px;color:#a8a092}
-.svc h3{font-family:var(--serif);font-weight:400;font-size:38px;margin:60px 0 12px;line-height:1}
+.svc h3{font-family:var(--serif);font-weight:600;font-size:30px;letter-spacing:-.03em;margin:60px 0 12px;line-height:1}
 .svc p{color:#c7bfb1;margin:0}
 
 /* process */
@@ -147,12 +211,12 @@ section{padding:120px 0}
 .steps div::before{content:"";position:absolute;top:-7px;left:0;width:12px;height:12px;border-radius:50%;background:var(--paper);border:1.5px solid var(--ink);transition:background .3s}
 .steps div:hover::before{background:var(--tang)}
 .steps b{font-family:var(--mono);font-size:12px;color:var(--tang)}
-.steps h4{font-family:var(--serif);font-weight:400;font-size:34px;margin:8px 0}
+.steps h4{font-family:var(--serif);font-weight:600;font-size:26px;letter-spacing:-.03em;margin:8px 0}
 .steps p{color:var(--muted);margin:0;font-size:15px}
 
 /* contact */
 .contact{text-align:center;padding:140px 0 120px}
-.contact h2{font-family:var(--serif);font-weight:400;font-size:clamp(60px,12vw,180px);line-height:.9;letter-spacing:-.04em;margin:0 0 40px}
+.contact h2{font-family:var(--serif);font-weight:700;font-size:clamp(48px,9vw,140px);line-height:1;letter-spacing:-.06em;margin:0 0 40px}
 .contact h2 em{color:var(--tang)}
 .contact h2 a{text-decoration:none;background:linear-gradient(var(--butter),var(--butter)) 0 88%/0 22% no-repeat;transition:background-size .6s}
 .contact h2 a:hover{background-size:100% 22%}
@@ -216,7 +280,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
       </div>
       <a class="badge" href="#work" aria-label="Scroll to work">
         <svg viewBox="0 0 132 132"><defs><path id="c" d="M66,66 m-50,0 a50,50 0 1,1 100,0 a50,50 0 1,1 -100,0"/></defs>
-          <text font-family="JetBrains Mono" font-size="11" letter-spacing="3.2" fill="#17140f"><textPath href="#c">SCROLL • SELECTED WORK • SCROLL • WORK • </textPath></text></svg>
+          <text font-family="Poppins" font-size="9.5" font-weight="600" letter-spacing="2.4" fill="#17140f"><textPath href="#c">SCROLL • SELECTED WORK • SCROLL • WORK • </textPath></text></svg>
         <b>↓</b>
       </a>
     </div>
@@ -232,33 +296,22 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
   <section id="work" class="wrap">
     <div class="sec-head reveal">
       <h2>Selected <em>work</em></h2>
-      <span class="num">( 01 project )</span>
+      <span class="num" id="pcount">( 01 project )</span>
     </div>
 
-    <a class="project reveal" href="./tech-pumpkin-site/tech-pumpkin-site/" aria-label="Open Tech Pumpkin website project">
-      <div class="stage">
-        <div class="browser">
-          <div class="bar"><i></i><i></i><i></i></div>
-          <div class="screen">
-            <div class="orb"></div>
-            <div class="s w2" style="width:30%"></div>
-            <div class="t">Tech<br>Pumpkin</div>
-            <div class="s"></div><div class="s w2"></div>
-            <span class="k">Explore →</span>
-          </div>
+    <div class="toolbar reveal">
+      <div class="tabs" id="tabs" role="tablist"><span class="tab-ind" id="tabInd"></span></div>
+      <div class="tools">
+        <label class="search"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><circle cx="7" cy="7" r="5" stroke="currentColor" stroke-width="2"/><path d="M11 11l4 4" stroke="currentColor" stroke-width="2"/></svg>
+          <input id="q" type="search" placeholder="Search projects…" aria-label="Search projects"></label>
+        <div class="views" role="group" aria-label="Layout">
+          <button class="on" data-view="grid" title="Grid view" aria-label="Grid view"><svg width="16" height="16" viewBox="0 0 16 16"><rect x="1" y="1" width="6" height="6" rx="1.5"/><rect x="9" y="1" width="6" height="6" rx="1.5"/><rect x="1" y="9" width="6" height="6" rx="1.5"/><rect x="9" y="9" width="6" height="6" rx="1.5"/></svg></button>
+          <button data-view="list" title="List view" aria-label="List view"><svg width="16" height="16" viewBox="0 0 16 16"><rect x="1" y="2" width="14" height="3" rx="1.5"/><rect x="1" y="7" width="14" height="3" rx="1.5"/><rect x="1" y="12" width="14" height="3" rx="1.5"/></svg></button>
         </div>
-        <span class="sticker">★ Featured</span>
       </div>
-      <div class="info">
-        <div>
-          <span class="tag">01 — Website</span>
-          <h3>Tech Pumpkin</h3>
-          <p>A complete website design and build — layout, visual style and responsive front-end development.</p>
-        </div>
-        <div class="stack"><span>HTML</span><span>CSS</span><span>JavaScript</span><span>Responsive</span></div>
-        <div class="open">View project <span class="arrow">→</span></div>
-      </div>
-    </a>
+    </div>
+
+    <div class="pgrid" id="pgrid" aria-live="polite"></div>
 
     <div class="soon reveal">
       <div><b>More projects brewing</b><br>New work is on the way.</div>
@@ -308,6 +361,90 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 </footer>
 
 <script>
+/* =========================================================
+   ✏️  ADD YOUR PROJECTS HERE
+   Copy one { ... } block, paste it below the last one, and edit it.
+   - category : must match one of the CATEGORIES names below (or add a new one there)
+   - image    : optional screenshot path, e.g. "./images/my-site.png" (leave "" for the animated mockup)
+   - colors   : two colours for the mockup gradient (used when there is no image)
+   - featured : true = shows a "★ Featured" sticker on the card
+   ========================================================= */
+const PROJECTS = [
+  {
+    title: "Tech Pumpkin",
+    category: "Website",
+    year: "2026",
+    description: "A complete website design and build — layout, visual style and responsive front-end development.",
+    tags: ["HTML", "CSS", "JavaScript", "Responsive"],
+    link: "./tech-pumpkin-site/tech-pumpkin-site/",
+    image: "",
+    colors: ["#ff8a3d", "#d9431c"],
+    featured: true
+  },
+  /* Example — remove the slashes and stars around it to use:
+  {
+    title: "My Next Project",
+    category: "Landing Page",
+    year: "2026",
+    description: "One or two lines about what you made.",
+    tags: ["HTML", "CSS"],
+    link: "./my-next-project/",
+    image: "",
+    colors: ["#5b6cff", "#2f3bd1"],
+    featured: false
+  },
+  */
+];
+
+// Filter tabs (shown in this order). Add or rename freely.
+const CATEGORIES = ["Website", "Landing Page", "UI / UX", "E-commerce"];
+
+/* ---------- project filter engine (no need to edit) ---------- */
+const grid=document.getElementById('pgrid'),tabsEl=document.getElementById('tabs'),ind=document.getElementById('tabInd'),
+      qEl=document.getElementById('q'),countEl=document.getElementById('pcount');
+let active='All',query='';
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pad=n=>String(n).padStart(2,'0');
+
+['All',...CATEGORIES].forEach(c=>{
+  const n=c==='All'?PROJECTS.length:PROJECTS.filter(p=>p.category===c).length;
+  const b=document.createElement('button');b.className='tab'+(c==='All'?' on':'');b.setAttribute('role','tab');
+  b.dataset.cat=c;b.innerHTML=`${esc(c)}<sup>${pad(n)}</sup>`;
+  b.onclick=()=>{active=c;tabsEl.querySelectorAll('.tab').forEach(t=>t.classList.toggle('on',t===b));moveInd();render()};
+  tabsEl.appendChild(b);
+});
+function moveInd(){const t=tabsEl.querySelector('.tab.on');ind.style.left=t.offsetLeft+'px';ind.style.width=t.offsetWidth+'px'}
+addEventListener('resize',moveInd);document.fonts&&document.fonts.ready.then(moveInd);
+
+function card(p,i,list){
+  const [c1,c2]=p.colors||['#ff8a3d','#d9431c'];
+  const visual=p.image?`<img class="shot" src="${esc(p.image)}" alt="${esc(p.title)} screenshot" loading="lazy">`
+    :`<div class="screen"><div class="orb"></div><div class="s" style="width:30%"></div><div class="t"></div><div class="t2"></div><div class="s"></div><div class="s w2"></div><div class="cards"><i></i><i></i><i></i></div></div>`;
+  return `<a class="pcard" href="${esc(p.link)}" style="--grad:linear-gradient(135deg,${c1},${c2});--accent:${c1};animation-delay:${i*90}ms" aria-label="Open ${esc(p.title)} project">
+    <div class="stage"><div class="browser"><div class="bar"><i></i><i></i><i></i></div>${visual}</div>${p.featured?'<span class="sticker">★ Featured</span>':''}</div>
+    <div class="info"><div><div class="meta"><span>${pad(PROJECTS.indexOf(p)+1)} — ${esc(p.category)}</span><span>${esc(p.year||'')}</span></div>
+      <h3>${esc(p.title)}</h3><p>${esc(p.description)}</p></div>
+      <div class="stack">${(p.tags||[]).map(t=>`<span>${esc(t)}</span>`).join('')}</div>
+      <div class="open"><b>View project</b> <span class="arrow">→</span></div></div></a>`;
+}
+function render(){
+  const list=grid.classList.contains('list');
+  const items=PROJECTS.filter(p=>(active==='All'||p.category===active)&&
+    (!query||[p.title,p.category,p.description,...(p.tags||[])].join(' ').toLowerCase().includes(query)));
+  const old=grid.querySelectorAll('.pcard');old.forEach(c=>c.classList.add('out'));
+  setTimeout(()=>{
+    grid.innerHTML=items.length?items.map((p,i)=>card(p,i,list)).join('')
+      :`<div class="empty"><span class="ghost-icon">✦</span><b>${query?'No matches':'Coming soon'}</b>${query?'Try another search term.':`New ${esc(active)} projects are on the way.`}</div>`;
+    grid.querySelectorAll('a').forEach(a=>{a.addEventListener('mouseenter',()=>document.querySelector('.cursor').classList.add('big'));a.addEventListener('mouseleave',()=>document.querySelector('.cursor').classList.remove('big'))});
+  },old.length?260:0);
+  countEl.textContent=`( ${pad(items.length)} project${items.length===1?'':'s'} )`;
+}
+qEl.addEventListener('input',e=>{query=e.target.value.trim().toLowerCase();render()});
+document.querySelectorAll('.views button').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('.views button').forEach(x=>x.classList.toggle('on',x===b));
+  grid.classList.toggle('list',b.dataset.view==='list');render()});
+render();moveInd();
+
 document.getElementById('yr').textContent=new Date().getFullYear();
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 
