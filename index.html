@@ -151,6 +151,7 @@ section{padding:120px 0}
 @keyframes cardIn{from{opacity:0;transform:translateY(40px) scale(.96)}}
 .pcard:hover{box-shadow:12px 12px 0 var(--accent,var(--tang));transform:translate(-4px,-4px)}
 .pcard.out{opacity:0;translate:0 20px}
+.pcard.is-hidden{display:none!important}
 .pcard .stage{min-height:230px;border-right:0;border-bottom:1.5px solid var(--ink)}
 .pcard .browser{width:80%}
 .pcard:hover .browser{transform:rotateX(0) rotateY(0) scale(1.03)}
@@ -304,6 +305,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
       <div class="tools">
         <label class="search"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><circle cx="7" cy="7" r="5" stroke="currentColor" stroke-width="2"/><path d="M11 11l4 4" stroke="currentColor" stroke-width="2"/></svg>
           <input id="q" type="search" placeholder="Search projects…" aria-label="Search projects"></label>
+        
         <div class="views" role="group" aria-label="Layout">
           <button class="on" data-view="grid" title="Grid view" aria-label="Grid view"><svg width="16" height="16" viewBox="0 0 16 16"><rect x="1" y="1" width="6" height="6" rx="1.5"/><rect x="9" y="1" width="6" height="6" rx="1.5"/><rect x="1" y="9" width="6" height="6" rx="1.5"/><rect x="9" y="9" width="6" height="6" rx="1.5"/></svg></button>
           <button data-view="list" title="List view" aria-label="List view"><svg width="16" height="16" viewBox="0 0 16 16"><rect x="1" y="2" width="14" height="3" rx="1.5"/><rect x="1" y="7" width="14" height="3" rx="1.5"/><rect x="1" y="12" width="14" height="3" rx="1.5"/></svg></button>
@@ -311,7 +313,82 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
       </div>
     </div>
 
-    <div class="pgrid" id="pgrid" aria-live="polite"></div>
+    <!-- =========================================================
+         ✏️  PORTFOLIO GRID BOXES (Static HTML — add/edit cards directly here)
+         - Set data-category to match one of the CATEGORIES in JS
+         - Replace <div class="screen">...</div> with <img class="shot" src="./images/site.png" alt="..."> if using a screenshot
+         ========================================================= -->
+    <div class="pgrid" id="pgrid" aria-live="polite">
+      <!-- Project 01 -->
+      <a class="pcard" href="./tech-pumpkin-site/tech-pumpkin-site/" data-category="Website" style="--grad:linear-gradient(135deg,#ff8a3d,#d9431c);--accent:#ff8a3d;animation-delay:0ms" aria-label="Open IT Website Design project">
+        <div class="stage">
+          <div class="browser">
+            <div class="bar"><i></i><i></i><i></i></div>
+            <div class="screen">
+              <div class="orb"></div>
+              <div class="s" style="width:30%"></div>
+              <div class="t"></div>
+              <div class="t2"></div>
+              <div class="s"></div>
+              <div class="s w2"></div>
+              <div class="cards"><i></i><i></i><i></i></div>
+            </div>
+          </div>
+          <span class="sticker">★ Featured</span>
+        </div>
+        <div class="info">
+          <div>
+            <div class="meta"><span>01 — Website</span><span>2026</span></div>
+            <h3>IT Website Design</h3>
+            <p>A complete website design and build — layout, visual style and responsive front-end development.</p>
+          </div>
+          <div class="stack">
+            <span>HTML</span>
+            <span>CSS</span>
+            <span>JavaScript</span>
+            <span>Responsive</span>
+          </div>
+          <div class="open"><b>View project</b> <span class="arrow">→</span></div>
+        </div>
+      </a>
+
+      <!-- Example Project Card — copy & uncomment to add another card in HTML:
+      <a class="pcard" href="./my-next-project/" data-category="Landing Page" style="--grad:linear-gradient(135deg,#5b6cff,#2f3bd1);--accent:#5b6cff" aria-label="Open My Next Project">
+        <div class="stage">
+          <div class="browser">
+            <div class="bar"><i></i><i></i><i></i></div>
+            <div class="screen">
+              <div class="orb"></div>
+              <div class="s" style="width:30%"></div>
+              <div class="t"></div>
+              <div class="t2"></div>
+              <div class="s"></div>
+              <div class="s w2"></div>
+              <div class="cards"><i></i><i></i><i></i></div>
+            </div>
+          </div>
+        </div>
+        <div class="info">
+          <div>
+            <div class="meta"><span>02 — Landing Page</span><span>2026</span></div>
+            <h3>My Next Project</h3>
+            <p>One or two lines about what you made.</p>
+          </div>
+          <div class="stack">
+            <span>HTML</span>
+            <span>CSS</span>
+          </div>
+          <div class="open"><b>View project</b> <span class="arrow">→</span></div>
+        </div>
+      </a>
+      -->
+
+      <div class="empty" id="emptyState" hidden>
+        <span class="ghost-icon">✦</span>
+        <b id="emptyTitle">Coming soon</b>
+        <span id="emptyText">New projects are on the way.</span>
+      </div>
+    </div>
 
     <div class="soon reveal">
       <div><b>More projects brewing</b><br>New work is on the way.</div>
@@ -361,89 +438,99 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 </footer>
 
 <script>
-/* =========================================================
-   ✏️  ADD YOUR PROJECTS HERE
-   Copy one { ... } block, paste it below the last one, and edit it.
-   - category : must match one of the CATEGORIES names below (or add a new one there)
-   - image    : optional screenshot path, e.g. "./images/my-site.png" (leave "" for the animated mockup)
-   - colors   : two colours for the mockup gradient (used when there is no image)
-   - featured : true = shows a "★ Featured" sticker on the card
-   ========================================================= */
-const PROJECTS = [
-  {
-    title: "IT Website Design",
-    category: "Website",
-    year: "2026",
-    description: "A complete website design and build — layout, visual style and responsive front-end development.",
-    tags: ["HTML", "CSS", "JavaScript", "Responsive"],
-    link: "./tech-pumpkin-site/tech-pumpkin-site/",
-    image: "",
-    colors: ["#ff8a3d", "#d9431c"],
-    featured: true
-  },
-  /* Example — remove the slashes and stars around it to use:
-  {
-    title: "My Next Project",
-    category: "Landing Page",
-    year: "2026",
-    description: "One or two lines about what you made.",
-    tags: ["HTML", "CSS"],
-    link: "./my-next-project/",
-    image: "",
-    colors: ["#5b6cff", "#2f3bd1"],
-    featured: false
-  },
-  */
-];
-
 // Filter tabs (shown in this order). Add or rename freely.
 const CATEGORIES = ["Website", "Landing Page", "UI / UX", "E-commerce"];
 
-/* ---------- project filter engine (no need to edit) ---------- */
-const grid=document.getElementById('pgrid'),tabsEl=document.getElementById('tabs'),ind=document.getElementById('tabInd'),
-      qEl=document.getElementById('q'),countEl=document.getElementById('pcount');
-let active='All',query='';
-const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const pad=n=>String(n).padStart(2,'0');
+/* ---------- filter & search for static HTML cards ---------- */
+const grid = document.getElementById('pgrid'),
+      cards = [...grid.querySelectorAll('.pcard')],
+      emptyEl = document.getElementById('emptyState'),
+      emptyTitle = document.getElementById('emptyTitle'),
+      emptyText = document.getElementById('emptyText'),
+      tabsEl = document.getElementById('tabs'),
+      ind = document.getElementById('tabInd'),
+      qEl = document.getElementById('q'),
+      countEl = document.getElementById('pcount');
 
-['All',...CATEGORIES].forEach(c=>{
-  const n=c==='All'?PROJECTS.length:PROJECTS.filter(p=>p.category===c).length;
-  const b=document.createElement('button');b.className='tab'+(c==='All'?' on':'');b.setAttribute('role','tab');
-  b.dataset.cat=c;b.innerHTML=`${esc(c)}<sup>${pad(n)}</sup>`;
-  b.onclick=()=>{active=c;tabsEl.querySelectorAll('.tab').forEach(t=>t.classList.toggle('on',t===b));moveInd();render()};
+let active = 'All', query = '';
+const pad = n => String(n).padStart(2, '0');
+const getCat = card => (card.dataset.category || card.querySelector('.meta span')?.textContent.split('—')[1] || '').trim();
+
+['All', ...CATEGORIES].forEach(c => {
+  const n = c === 'All' ? cards.length : cards.filter(card => getCat(card) === c).length;
+  const b = document.createElement('button');
+  b.className = 'tab' + (c === 'All' ? ' on' : '');
+  b.setAttribute('role', 'tab');
+  b.dataset.cat = c;
+  b.innerHTML = `${c}<sup>${pad(n)}</sup>`;
+  b.onclick = () => {
+    active = c;
+    tabsEl.querySelectorAll('.tab').forEach(t => t.classList.toggle('on', t === b));
+    moveInd();
+    filterCards();
+  };
   tabsEl.appendChild(b);
 });
-function moveInd(){const t=tabsEl.querySelector('.tab.on');ind.style.left=t.offsetLeft+'px';ind.style.width=t.offsetWidth+'px'}
-addEventListener('resize',moveInd);document.fonts&&document.fonts.ready.then(moveInd);
 
-function card(p,i,list){
-  const [c1,c2]=p.colors||['#ff8a3d','#d9431c'];
-  const visual=p.image?`<img class="shot" src="${esc(p.image)}" alt="${esc(p.title)} screenshot" loading="lazy">`
-    :`<div class="screen"><div class="orb"></div><div class="s" style="width:30%"></div><div class="t"></div><div class="t2"></div><div class="s"></div><div class="s w2"></div><div class="cards"><i></i><i></i><i></i></div></div>`;
-  return `<a class="pcard" href="${esc(p.link)}" style="--grad:linear-gradient(135deg,${c1},${c2});--accent:${c1};animation-delay:${i*90}ms" aria-label="Open ${esc(p.title)} project">
-    <div class="stage"><div class="browser"><div class="bar"><i></i><i></i><i></i></div>${visual}</div>${p.featured?'<span class="sticker">★ Featured</span>':''}</div>
-    <div class="info"><div><div class="meta"><span>${pad(PROJECTS.indexOf(p)+1)} — ${esc(p.category)}</span><span>${esc(p.year||'')}</span></div>
-      <h3>${esc(p.title)}</h3><p>${esc(p.description)}</p></div>
-      <div class="stack">${(p.tags||[]).map(t=>`<span>${esc(t)}</span>`).join('')}</div>
-      <div class="open"><b>View project</b> <span class="arrow">→</span></div></div></a>`;
+function moveInd() {
+  const t = tabsEl.querySelector('.tab.on');
+  if (!t) return;
+  ind.style.left = t.offsetLeft + 'px';
+  ind.style.width = t.offsetWidth + 'px';
 }
-function render(){
-  const list=grid.classList.contains('list');
-  const items=PROJECTS.filter(p=>(active==='All'||p.category===active)&&
-    (!query||[p.title,p.category,p.description,...(p.tags||[])].join(' ').toLowerCase().includes(query)));
-  const old=grid.querySelectorAll('.pcard');old.forEach(c=>c.classList.add('out'));
-  setTimeout(()=>{
-    grid.innerHTML=items.length?items.map((p,i)=>card(p,i,list)).join('')
-      :`<div class="empty"><span class="ghost-icon">✦</span><b>${query?'No matches':'Coming soon'}</b>${query?'Try another search term.':`New ${esc(active)} projects are on the way.`}</div>`;
-    grid.querySelectorAll('a').forEach(a=>{a.addEventListener('mouseenter',()=>document.querySelector('.cursor').classList.add('big'));a.addEventListener('mouseleave',()=>document.querySelector('.cursor').classList.remove('big'))});
-  },old.length?260:0);
-  countEl.textContent=`( ${pad(items.length)} project${items.length===1?'':'s'} )`;
+addEventListener('resize', moveInd);
+document.fonts && document.fonts.ready.then(moveInd);
+
+function filterCards(animate = true) {
+  const matched = cards.filter(card => {
+    const catMatch = active === 'All' || getCat(card) === active;
+    const textMatch = !query || card.textContent.toLowerCase().includes(query);
+    return catMatch && textMatch;
+  });
+
+  const applyFilter = () => {
+    let idx = 0;
+    cards.forEach(card => {
+      const show = matched.includes(card);
+      card.classList.toggle('is-hidden', !show);
+      card.classList.remove('out');
+      if (show) {
+        card.style.animationDelay = `${idx * 90}ms`;
+        idx++;
+      }
+    });
+
+    if (matched.length === 0) {
+      emptyEl.hidden = false;
+      emptyTitle.textContent = query ? 'No matches' : 'Coming soon';
+      emptyText.textContent = query ? 'Try another search term.' : `New ${active} projects are on the way.`;
+    } else {
+      emptyEl.hidden = true;
+    }
+  };
+
+  if (animate) {
+    cards.forEach(c => { if (!c.classList.contains('is-hidden')) c.classList.add('out'); });
+    setTimeout(applyFilter, 220);
+  } else {
+    applyFilter();
+  }
+
+  countEl.textContent = `( ${pad(matched.length)} project${matched.length === 1 ? '' : 's'} )`;
 }
-qEl.addEventListener('input',e=>{query=e.target.value.trim().toLowerCase();render()});
-document.querySelectorAll('.views button').forEach(b=>b.onclick=()=>{
-  document.querySelectorAll('.views button').forEach(x=>x.classList.toggle('on',x===b));
-  grid.classList.toggle('list',b.dataset.view==='list');render()});
-render();moveInd();
+
+qEl.addEventListener('input', e => {
+  query = e.target.value.trim().toLowerCase();
+  filterCards();
+});
+
+document.querySelectorAll('.views button').forEach(b => b.onclick = () => {
+  document.querySelectorAll('.views button').forEach(x => x.classList.toggle('on', x === b));
+  grid.classList.toggle('list', b.dataset.view === 'list');
+});
+
+filterCards(false);
+moveInd();
 
 document.getElementById('yr').textContent=new Date().getFullYear();
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
