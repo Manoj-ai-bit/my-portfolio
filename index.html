@@ -44,6 +44,7 @@ section{padding-block:clamp(70px,10vw,130px)}
 header{position:fixed;inset:0 0 auto;z-index:50;transition:background .4s,box-shadow .4s,transform .5s var(--ease)}
 header.scrolled{background:#fff1e6e6;backdrop-filter:blur(12px);box-shadow:0 1px 0 var(--line)}
 header.hide{transform:translateY(-100%)}
+header.open{backdrop-filter:none;-webkit-backdrop-filter:none;background:var(--bg);transform:none}
 .nav{display:flex;align-items:center;justify-content:space-between;height:80px;gap:20px}
 .logo{display:flex;align-items:center;gap:10px;font:800 22px Outfit}
 .logo i{width:34px;height:34px;border-radius:50%;background:conic-gradient(var(--ink) 0 50%,var(--or) 0);display:block;transition:transform .8s var(--ease)}
@@ -52,12 +53,14 @@ header.hide{transform:translateY(-100%)}
 .links a{position:relative;display:block;padding:8px 14px;font-weight:500;font-size:15px}
 .links a::after{content:"";position:absolute;left:14px;right:14px;bottom:4px;height:2px;background:var(--or2);transform:scaleX(0);transform-origin:right;transition:transform .45s var(--ease)}
 .links a:hover::after,.links a.active::after{transform:scaleX(1);transform-origin:left}
-.burger{display:none;width:48px;height:48px;border:0;border-radius:12px;background:var(--ink);cursor:pointer;place-items:center}
-.burger span{display:block;width:20px;height:2px;background:#fff;margin:5px auto;transition:transform .4s var(--ease),opacity .3s}
-.open .burger span:nth-child(1){transform:translateY(7px) rotate(45deg)}.open .burger span:nth-child(2){opacity:0}.open .burger span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+.burger{display:none;width:46px;height:46px;border:0;border-radius:12px;background:var(--ink);cursor:pointer;flex-direction:column;align-items:flex-end;justify-content:center;gap:5px;padding:0 13px}
+.burger span{display:block;width:20px;height:2px;border-radius:2px;background:#fff;transition:transform .45s var(--ease),opacity .3s,width .4s var(--ease)}
+.burger span:nth-child(2){width:14px}.burger:hover span:nth-child(2){width:20px}
+.open .burger span:nth-child(1){transform:translateY(7px) rotate(45deg)}.open .burger span:nth-child(2){opacity:0;width:0}.open .burger span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
 @media(max-width:991px){
- .burger{display:grid}.nav .btn{display:none}
- .links{position:fixed;inset:80px 0 auto;flex-direction:column;background:var(--bg);padding:20px;gap:0;clip-path:inset(0 0 100% 0);transition:clip-path .6s var(--ease);box-shadow:0 20px 40px #0001;height:calc(100dvh - 80px)}
+ .burger{display:flex}.nav .btn{display:none}
+ .links{position:fixed;top:80px;left:0;right:0;bottom:0;z-index:60;flex-direction:column;background:var(--bg);padding:20px;gap:0;overflow-y:auto;clip-path:inset(0 0 100% 0);visibility:hidden;transition:clip-path .6s var(--ease),visibility 0s .6s}
+ .open .links{visibility:visible;transition:clip-path .6s var(--ease),visibility 0s}
  .open .links{clip-path:inset(0)}
  .links li{opacity:0;transform:translateY(20px);transition:.5s var(--ease)}
  .open .links li{opacity:1;transform:none}
@@ -477,6 +480,8 @@ footer{background:var(--ink);color:var(--bg);padding:80px 0 30px;border-radius:4
 .ft-bot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:14px;padding-top:26px;border-top:1px solid #ffffff1f;font-size:14px;color:#a8998c}
 .top{background:none;border:0;color:inherit;font:inherit;cursor:pointer}.top:hover{color:var(--or)}
 @media(max-width:767px){.ft-row{grid-template-columns:1fr 1fr}.ft-row>div:first-child{grid-column:1/-1}}
+@media(max-width:520px){.ft-row{grid-template-columns:1fr}}
+.ft-row p,.ft-row a{overflow-wrap:anywhere}
 </style>
 <footer>
  <div class="wrap">
@@ -591,7 +596,7 @@ $('#yr').textContent=new Date().getFullYear();
 const hdr=$('#hdr');let lastY=0;
 addEventListener('scroll',()=>{const y=scrollY;hdr.classList.toggle('scrolled',y>30);hdr.classList.toggle('hide',y>lastY&&y>500&&!hdr.classList.contains('open'));lastY=y},{passive:true});
 const burger=$('#burger');
-const setMenu=o=>{hdr.classList.toggle('open',o);burger.setAttribute('aria-expanded',o);burger.setAttribute('aria-label',o?'Close menu':'Open menu');document.body.style.overflow=o&&innerWidth<992?'hidden':''};
+const setMenu=o=>{hdr.classList.toggle('open',o);burger.setAttribute('aria-expanded',o);burger.setAttribute('aria-label',o?'Close menu':'Open menu');document.body.style.overflow=o&&innerWidth<992?'hidden':'';if(window.__lenis){o?window.__lenis.stop():window.__lenis.start()}};
 burger.addEventListener('click',()=>setMenu(!hdr.classList.contains('open')));
 $$('#menu a').forEach(a=>a.addEventListener('click',()=>setMenu(false)));
 addEventListener('keydown',e=>{if(e.key==='Escape')setMenu(false)});
@@ -684,7 +689,7 @@ if(window.gsap&&!reduce){
  gsap.registerPlugin(ScrollTrigger);
  const hasSplit=!!window.SplitText;if(hasSplit)gsap.registerPlugin(SplitText);
  const tl=gsap.timeline({defaults:{ease:'expo.out',duration:1.1}});
- tl.from('header .nav>*',{y:-30,opacity:0,stagger:.08,duration:.8})
+ tl.from('header .nav>*',{y:-30,opacity:0,stagger:.08,duration:.8,clearProps:'transform,opacity'})
    .from('.hero h1 .ln>span',{yPercent:110,stagger:.12},'-=.5')
    .from('.hero .blob',{scale:0,duration:1},'-=.8')
    .from('.h-in',{y:30,opacity:0,stagger:.08,duration:.8},'-=.9')
