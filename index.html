@@ -311,6 +311,12 @@ header.open{backdrop-filter:none;-webkit-backdrop-filter:none;background:var(--b
 .pj-full{padding-inline:clamp(16px,3vw,40px)}
 .pj-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
 .pj[hidden]{display:none}
+.pj-media{background:#ece7e2}
+.pj-media::before{content:"Add project image";position:absolute;inset:0;display:grid;place-items:center;font:500 15px "DM Sans";color:#8a7f76}
+.pj-art{object-fit:cover;z-index:1}
+.pj.soon .pj-media::before{display:none}
+.soon-tag{position:absolute;left:50%;top:50%;translate:-50% -50%;padding:14px 26px;border-radius:99px;background:var(--ink);color:var(--or);font:700 18px Outfit;white-space:nowrap}
+
 .pj.soon h3{color:var(--muted)}.pj.soon .arr{border-style:dashed;color:var(--muted)}.pj.soon:hover .arr{transform:none;background:none;color:var(--muted)}
 .pj-media{position:relative;aspect-ratio:4/3;border-radius:26px;overflow:hidden;display:block}
 .pj-art{position:absolute;inset:0;width:100%;height:100%;transition:transform 1s var(--ease)}
@@ -352,62 +358,62 @@ header.open{backdrop-filter:none;-webkit-backdrop-filter:none;background:var(--b
   <div class="pj-grid" id="pjgrid" aria-live="polite">
    <!-- Project 1: Finova Finance App -->
    <article class="pj" data-c="app" data-q="finova finance app mobile app ui/ux banking app with budgeting and smart insights.">
-    <a class="pj-media" href="#contact" aria-label="Finova Finance App, ask about this project"><svg class="pj-art" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="400" height="300" fill="#ffb23f"></rect><circle cx="330" cy="60" r="90" fill="#141414" opacity=".12"></circle><circle cx="60" cy="280" r="70" fill="#fff" opacity=".14"></circle><rect x="140" y="40" width="120" height="240" rx="22" fill="#141414"></rect><rect x="150" y="56" width="100" height="208" rx="14" fill="#fffaf5"></rect><rect x="162" y="74" width="76" height="40" rx="10" fill="#ffb23f"></rect><rect x="162" y="124" width="50" height="8" rx="4" fill="#ddd"></rect><rect x="162" y="140" width="76" height="30" rx="8" fill="#f1e4d8"></rect><rect x="162" y="178" width="76" height="30" rx="8" fill="#f1e4d8"></rect><rect x="162" y="216" width="76" height="32" rx="10" fill="#141414"></rect></svg><span class="pj-tags"><span class="badge">Mobile App</span><span class="badge">UI/UX</span></span><span class="pj-ov"><span>View →</span></span></a>
+    <a class="pj-media" href="#contact" aria-label="Finova Finance App, ask about this project"><img class="pj-art" src="images/project-1.jpg" alt="Finova Finance App design preview" width="1200" height="900" loading="lazy" onerror="this.remove()"><span class="pj-tags"><span class="badge">Mobile App</span><span class="badge">UI/UX</span></span><span class="pj-ov"><span>View →</span></span></a>
     <div class="pj-body"><div><h3>Finova Finance App</h3><p>Banking app with budgeting and smart insights.</p></div><a class="arr" href="#contact" aria-label="Details for Finova Finance App"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12 12 4M5 4h7v7"></path></svg></a></div>
    </article>
    <!-- Project 2: Oxilex SaaS Dashboard -->
    <article class="pj" data-c="ui" data-q="oxilex saas dashboard dashboard web app analytics dashboard for a b2b startup.">
-    <a class="pj-media" href="#contact" aria-label="Oxilex SaaS Dashboard, ask about this project"><svg class="pj-art" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="400" height="300" fill="#141414"></rect><circle cx="310" cy="70" r="90" fill="#ffb23f" opacity=".12"></circle><circle cx="60" cy="280" r="70" fill="#fff" opacity=".14"></circle><rect x="40" y="44" width="320" height="222" rx="16" fill="#fffaf5"></rect><rect x="40" y="44" width="70" height="222" rx="16" fill="#ffb23f"></rect><rect x="56" y="70" width="38" height="8" rx="4" fill="#fff" opacity=".6"></rect><rect x="56" y="90" width="38" height="8" rx="4" fill="#fff" opacity=".35"></rect><rect x="56" y="110" width="38" height="8" rx="4" fill="#fff" opacity=".35"></rect><rect x="126" y="64" width="70" height="46" rx="10" fill="#141414"></rect><rect x="206" y="64" width="70" height="46" rx="10" fill="#f1e4d8"></rect><rect x="286" y="64" width="58" height="46" rx="10" fill="#f1e4d8"></rect><path d="M130 220 170 180 205 200 245 150 285 170 340 130" fill="none" stroke="#ffb23f" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"></path><rect x="126" y="236" width="218" height="14" rx="5" fill="#f1e4d8"></rect></svg><span class="pj-tags"><span class="badge">Dashboard</span><span class="badge">Web App</span></span><span class="pj-ov"><span>View →</span></span></a>
+    <a class="pj-media" href="#contact" aria-label="Oxilex SaaS Dashboard, ask about this project"><img class="pj-art" src="images/project-2.jpg" alt="Oxilex SaaS Dashboard design preview" width="1200" height="900" loading="lazy" onerror="this.remove()"><span class="pj-tags"><span class="badge">Dashboard</span><span class="badge">Web App</span></span><span class="pj-ov"><span>View →</span></span></a>
     <div class="pj-body"><div><h3>Oxilex SaaS Dashboard</h3><p>Analytics dashboard for a B2B startup.</p></div><a class="arr" href="#contact" aria-label="Details for Oxilex SaaS Dashboard"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12 12 4M5 4h7v7"></path></svg></a></div>
    </article>
    <!-- Project 3: Bloom Skincare Store -->
    <article class="pj" data-c="web" data-q="bloom skincare store e-commerce shopify online store with a soft, natural look.">
-    <a class="pj-media" href="#contact" aria-label="Bloom Skincare Store, ask about this project"><svg class="pj-art" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="400" height="300" fill="#ffd6c4"></rect><circle cx="290" cy="80" r="90" fill="#ff8a1f" opacity=".12"></circle><circle cx="60" cy="280" r="70" fill="#fff" opacity=".14"></circle><rect x="50" y="50" width="300" height="210" rx="14" fill="#fffaf5"></rect><rect x="50" y="50" width="300" height="26" rx="14" fill="#ff8a1f"></rect><circle cx="66" cy="63" r="4" fill="#ff6b6b"></circle><circle cx="80" cy="63" r="4" fill="#ffd166"></circle><circle cx="94" cy="63" r="4" fill="#6bdc8b"></circle><rect x="70" y="92" width="120" height="14" rx="5" fill="#141414"></rect><rect x="70" y="114" width="90" height="8" rx="4" fill="#ccc"></rect><rect x="70" y="134" width="60" height="22" rx="7" fill="#ffb23f"></rect><rect x="210" y="92" width="120" height="90" rx="10" fill="#ffd6c4"></rect><rect x="70" y="196" width="80" height="48" rx="8" fill="#f1e4d8"></rect><rect x="160" y="196" width="80" height="48" rx="8" fill="#f1e4d8"></rect><rect x="250" y="196" width="80" height="48" rx="8" fill="#f1e4d8"></rect></svg><span class="pj-tags"><span class="badge">E-commerce</span><span class="badge">Shopify</span></span><span class="pj-ov"><span>View →</span></span></a>
+    <a class="pj-media" href="#contact" aria-label="Bloom Skincare Store, ask about this project"><img class="pj-art" src="images/project-3.jpg" alt="Bloom Skincare Store design preview" width="1200" height="900" loading="lazy" onerror="this.remove()"><span class="pj-tags"><span class="badge">E-commerce</span><span class="badge">Shopify</span></span><span class="pj-ov"><span>View →</span></span></a>
     <div class="pj-body"><div><h3>Bloom Skincare Store</h3><p>Online store with a soft, natural look.</p></div><a class="arr" href="#contact" aria-label="Details for Bloom Skincare Store"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12 12 4M5 4h7v7"></path></svg></a></div>
    </article>
    <!-- Project 4: Coming soon -->
    <article class="pj soon" data-c="soon" data-q="coming soon in progress">
-    <div class="pj-media"><svg class="pj-art" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="400" height="300" fill="#e9e6e3"></rect><rect x="110" y="118" width="180" height="64" rx="32" fill="#141414"></rect><text x="200" y="157" text-anchor="middle" font-family="Outfit,sans-serif" font-weight="700" font-size="20" fill="#ffb23f">Coming soon</text></svg></div>
+    <div class="pj-media"><span class="soon-tag">Coming soon</span></div>
     <div class="pj-body"><div><h3>Coming soon</h3><p>A new project is on its way.</p></div><span class="arr" aria-hidden="true">…</span></div>
    </article>
    <!-- Project 5: Coming soon -->
    <article class="pj soon" data-c="soon" data-q="coming soon in progress">
-    <div class="pj-media"><svg class="pj-art" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="400" height="300" fill="#e9e6e3"></rect><rect x="110" y="118" width="180" height="64" rx="32" fill="#141414"></rect><text x="200" y="157" text-anchor="middle" font-family="Outfit,sans-serif" font-weight="700" font-size="20" fill="#ffb23f">Coming soon</text></svg></div>
+    <div class="pj-media"><span class="soon-tag">Coming soon</span></div>
     <div class="pj-body"><div><h3>Coming soon</h3><p>A new project is on its way.</p></div><span class="arr" aria-hidden="true">…</span></div>
    </article>
    <!-- Project 6: Coming soon -->
    <article class="pj soon" data-c="soon" data-q="coming soon in progress">
-    <div class="pj-media"><svg class="pj-art" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="400" height="300" fill="#e9e6e3"></rect><rect x="110" y="118" width="180" height="64" rx="32" fill="#141414"></rect><text x="200" y="157" text-anchor="middle" font-family="Outfit,sans-serif" font-weight="700" font-size="20" fill="#ffb23f">Coming soon</text></svg></div>
+    <div class="pj-media"><span class="soon-tag">Coming soon</span></div>
     <div class="pj-body"><div><h3>Coming soon</h3><p>A new project is on its way.</p></div><span class="arr" aria-hidden="true">…</span></div>
    </article>
    <!-- Project 7: Coming soon -->
    <article class="pj soon" data-c="soon" data-q="coming soon in progress">
-    <div class="pj-media"><svg class="pj-art" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="400" height="300" fill="#e9e6e3"></rect><rect x="110" y="118" width="180" height="64" rx="32" fill="#141414"></rect><text x="200" y="157" text-anchor="middle" font-family="Outfit,sans-serif" font-weight="700" font-size="20" fill="#ffb23f">Coming soon</text></svg></div>
+    <div class="pj-media"><span class="soon-tag">Coming soon</span></div>
     <div class="pj-body"><div><h3>Coming soon</h3><p>A new project is on its way.</p></div><span class="arr" aria-hidden="true">…</span></div>
    </article>
    <!-- Project 8: Coming soon -->
    <article class="pj soon" data-c="soon" data-q="coming soon in progress">
-    <div class="pj-media"><svg class="pj-art" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="400" height="300" fill="#e9e6e3"></rect><rect x="110" y="118" width="180" height="64" rx="32" fill="#141414"></rect><text x="200" y="157" text-anchor="middle" font-family="Outfit,sans-serif" font-weight="700" font-size="20" fill="#ffb23f">Coming soon</text></svg></div>
+    <div class="pj-media"><span class="soon-tag">Coming soon</span></div>
     <div class="pj-body"><div><h3>Coming soon</h3><p>A new project is on its way.</p></div><span class="arr" aria-hidden="true">…</span></div>
    </article>
    <!-- Project 9: Coming soon -->
    <article class="pj soon" data-c="soon" data-q="coming soon in progress">
-    <div class="pj-media"><svg class="pj-art" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="400" height="300" fill="#e9e6e3"></rect><rect x="110" y="118" width="180" height="64" rx="32" fill="#141414"></rect><text x="200" y="157" text-anchor="middle" font-family="Outfit,sans-serif" font-weight="700" font-size="20" fill="#ffb23f">Coming soon</text></svg></div>
+    <div class="pj-media"><span class="soon-tag">Coming soon</span></div>
     <div class="pj-body"><div><h3>Coming soon</h3><p>A new project is on its way.</p></div><span class="arr" aria-hidden="true">…</span></div>
    </article>
    <!-- Project 10: Coming soon -->
    <article class="pj soon" data-c="soon" data-q="coming soon in progress">
-    <div class="pj-media"><svg class="pj-art" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="400" height="300" fill="#e9e6e3"></rect><rect x="110" y="118" width="180" height="64" rx="32" fill="#141414"></rect><text x="200" y="157" text-anchor="middle" font-family="Outfit,sans-serif" font-weight="700" font-size="20" fill="#ffb23f">Coming soon</text></svg></div>
+    <div class="pj-media"><span class="soon-tag">Coming soon</span></div>
     <div class="pj-body"><div><h3>Coming soon</h3><p>A new project is on its way.</p></div><span class="arr" aria-hidden="true">…</span></div>
    </article>
    <!-- Project 11: Coming soon -->
    <article class="pj soon" data-c="soon" data-q="coming soon in progress">
-    <div class="pj-media"><svg class="pj-art" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="400" height="300" fill="#e9e6e3"></rect><rect x="110" y="118" width="180" height="64" rx="32" fill="#141414"></rect><text x="200" y="157" text-anchor="middle" font-family="Outfit,sans-serif" font-weight="700" font-size="20" fill="#ffb23f">Coming soon</text></svg></div>
+    <div class="pj-media"><span class="soon-tag">Coming soon</span></div>
     <div class="pj-body"><div><h3>Coming soon</h3><p>A new project is on its way.</p></div><span class="arr" aria-hidden="true">…</span></div>
    </article>
    <!-- Project 12: Coming soon -->
    <article class="pj soon" data-c="soon" data-q="coming soon in progress">
-    <div class="pj-media"><svg class="pj-art" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="400" height="300" fill="#e9e6e3"></rect><rect x="110" y="118" width="180" height="64" rx="32" fill="#141414"></rect><text x="200" y="157" text-anchor="middle" font-family="Outfit,sans-serif" font-weight="700" font-size="20" fill="#ffb23f">Coming soon</text></svg></div>
+    <div class="pj-media"><span class="soon-tag">Coming soon</span></div>
     <div class="pj-body"><div><h3>Coming soon</h3><p>A new project is on its way.</p></div><span class="arr" aria-hidden="true">…</span></div>
    </article>
    <p class="empty" id="pjempty" hidden="">No projects match your search. Try another word or filter.</p>
