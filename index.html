@@ -313,14 +313,15 @@ header.open{backdrop-filter:none;-webkit-backdrop-filter:none;background:var(--b
 .pj[hidden]{display:none}
 .pj-media{background:#ece7e2}
 .pj-media::before{content:"Add project image";position:absolute;inset:0;display:grid;place-items:center;font:500 15px "DM Sans";color:#8a7f76}
-.pj-art{object-fit:cover;z-index:1}
+.pj-art{object-fit:cover;object-position:top center;z-index:1}
 .pj.soon .pj-media::before{display:none}
 .soon-tag{position:absolute;left:50%;top:50%;translate:-50% -50%;padding:14px 26px;border-radius:99px;background:var(--ink);color:var(--or);font:700 18px Outfit;white-space:nowrap}
 
 .pj.soon h3{color:var(--muted)}.pj.soon .arr{border-style:dashed;color:var(--muted)}.pj.soon:hover .arr{transform:none;background:none;color:var(--muted)}
-.pj-media{position:relative;aspect-ratio:4/3;border-radius:26px;overflow:hidden;display:block}
-.pj-art{position:absolute;inset:0;width:100%;height:100%;transition:transform 1s var(--ease)}
-.pj:hover .pj-art{transform:scale(1.07)}
+.pj-media{position:relative;aspect-ratio:16/10;border-radius:22px;overflow:hidden;display:block;border:1px solid #d6d0ca;box-shadow:0 1px 0 #fff inset;transition:border-color .4s}
+.pj:hover .pj-media{border-color:#a9a29b}
+.pj-art{position:absolute;inset:0;width:100%;height:100%;transform-origin:top center;transition:transform 1s var(--ease)}
+.pj:hover .pj-art{transform:scale(1.04)}
 .pj-ov{position:absolute;inset:0;background:#141414b3;display:grid;place-items:center;opacity:0;transition:opacity .5s}
 .pj:hover .pj-ov,.pj:focus-within .pj-ov{opacity:1}
 .pj-ov span{width:104px;height:104px;border-radius:50%;background:var(--or);display:grid;place-items:center;font:700 15px Outfit;transform:scale(.4) rotate(-40deg);transition:transform .6s var(--ease)}
