@@ -325,9 +325,10 @@ header.open{backdrop-filter:none;-webkit-backdrop-filter:none;background:var(--b
 .pj:hover .pj-ov,.pj:focus-within .pj-ov{opacity:1}
 .pj-ov span{width:104px;height:104px;border-radius:50%;background:var(--or);display:grid;place-items:center;font:700 15px Outfit;transform:scale(.4) rotate(-40deg);transition:transform .6s var(--ease)}
 .pj:hover .pj-ov span,.pj:focus-within .pj-ov span{transform:none}
-.pj-tags{position:absolute;top:16px;left:16px;display:flex;gap:8px;z-index:2}
-.pj-tags .badge{background:#fffaf5ee;font-size:13px;padding:5px 12px}
-.pj-body{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:18px 4px 0}
+.pj-tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.pj-tags .badge{background:var(--card);border:1px solid var(--line);font-size:13px;padding:5px 12px;transition:background-color .35s,border-color .35s}
+.pj:hover .pj-tags .badge{border-color:var(--ink)}
+.pj-body{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;padding:18px 4px 0}
 .pj h3{font-size:clamp(20px,1.7vw,24px)}
 .pj p{color:var(--muted);font-size:15px;margin-top:4px}
 .pj .arr{flex:none;width:50px;height:50px;border-radius:50%;border:1.5px solid var(--ink);display:grid;place-items:center;transition:background-color .5s,color .5s,transform .6s var(--ease)}
@@ -358,18 +359,18 @@ header.open{backdrop-filter:none;-webkit-backdrop-filter:none;background:var(--b
   <div class="pj-grid" id="pjgrid" aria-live="polite">
    <!-- Project 1: Finova Finance App -->
    <article class="pj" data-c="app" data-q="finova finance app mobile app ui/ux banking app with budgeting and smart insights.">
-    <a class="pj-media" href="./tech-pumpkin-site/tech-pumpkin-site/" aria-label="Finova Finance App, ask about this project"><img class="pj-art" src="./images/tp.png" alt="Finova Finance App design preview" width="1200" height="900" loading="lazy" onerror="this.remove()"><span class="pj-tags"><span class="badge">Mobile App</span><span class="badge">UI/UX</span></span><span class="pj-ov"><span>View →</span></span></a>
-    <div class="pj-body"><div><h3>Finova Finance App</h3><p>Banking app with budgeting and smart insights.</p></div><a class="arr" href="#contact" aria-label="Details for Finova Finance App"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12 12 4M5 4h7v7"></path></svg></a></div>
+    <a class="pj-media" href="./tech-pumpkin-site/tech-pumpkin-site/" aria-label="Finova Finance App, ask about this project"><img class="pj-art" src="./images/tp.png" alt="Finova Finance App design preview" width="1200" height="900" loading="lazy" onerror="this.remove()"><span class="pj-ov"><span>View →</span></span></a>
+    <div class="pj-body"><div><h3>Finova Finance App</h3><p>Banking app with budgeting and smart insights.</p><div class="pj-tags"><span class="badge">Mobile App</span><span class="badge">UI/UX</span></div></div><a class="arr" href="#contact" aria-label="Details for Finova Finance App"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12 12 4M5 4h7v7"></path></svg></a></div>
    </article>
    <!-- Project 2: Oxilex SaaS Dashboard -->
    <article class="pj" data-c="ui" data-q="oxilex saas dashboard dashboard web app analytics dashboard for a b2b startup.">
-    <a class="pj-media" href="./RealEstate-website/" aria-label="Oxilex SaaS Dashboard, ask about this project"><img class="pj-art" src="./images/real-estate.png" alt="Oxilex SaaS Dashboard design preview" width="1200" height="900" loading="lazy" onerror="this.remove()"><span class="pj-tags"><span class="badge">Dashboard</span><span class="badge">Web App</span></span><span class="pj-ov"><span>View →</span></span></a>
-    <div class="pj-body"><div><h3>Oxilex SaaS Dashboard</h3><p>Analytics dashboard for a B2B startup.</p></div><a class="arr" href="#contact" aria-label="Details for Oxilex SaaS Dashboard"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12 12 4M5 4h7v7"></path></svg></a></div>
+    <a class="pj-media" href="./RealEstate-website/" aria-label="Oxilex SaaS Dashboard, ask about this project"><img class="pj-art" src="./images/real-estate.png" alt="Oxilex SaaS Dashboard design preview" width="1200" height="900" loading="lazy" onerror="this.remove()"><span class="pj-ov"><span>View →</span></span></a>
+    <div class="pj-body"><div><h3>Oxilex SaaS Dashboard</h3><p>Analytics dashboard for a B2B startup.</p><div class="pj-tags"><span class="badge">Dashboard</span><span class="badge">Web App</span></div></div><a class="arr" href="#contact" aria-label="Details for Oxilex SaaS Dashboard"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12 12 4M5 4h7v7"></path></svg></a></div>
    </article>
    <!-- Project 3: Bloom Skincare Store -->
    <article class="pj" data-c="web" data-q="bloom skincare store e-commerce shopify online store with a soft, natural look.">
-    <a class="pj-media" href="./vantorly-website/" aria-label="Bloom Skincare Store, ask about this project"><img class="pj-art" src="./images/digital-marketing.png" alt="Bloom Skincare Store design preview" width="1200" height="900" loading="lazy" onerror="this.remove()"><span class="pj-tags"><span class="badge">E-commerce</span><span class="badge">Shopify</span></span><span class="pj-ov"><span>View →</span></span></a>
-    <div class="pj-body"><div><h3>Bloom Skincare Store</h3><p>Online store with a soft, natural look.</p></div><a class="arr" href="#contact" aria-label="Details for Bloom Skincare Store"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12 12 4M5 4h7v7"></path></svg></a></div>
+    <a class="pj-media" href="./vantorly-website/" aria-label="Bloom Skincare Store, ask about this project"><img class="pj-art" src="./images/digital-marketing.png" alt="Bloom Skincare Store design preview" width="1200" height="900" loading="lazy" onerror="this.remove()"><span class="pj-ov"><span>View →</span></span></a>
+    <div class="pj-body"><div><h3>Bloom Skincare Store</h3><p>Online store with a soft, natural look.</p><div class="pj-tags"><span class="badge">E-commerce</span><span class="badge">Shopify</span></div></div><a class="arr" href="#contact" aria-label="Details for Bloom Skincare Store"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12 12 4M5 4h7v7"></path></svg></a></div>
    </article>
    <!-- Project 4: Coming soon -->
    <article class="pj soon" data-c="soon" data-q="coming soon in progress">
